@@ -121,3 +121,7 @@ Your items stay on your Mac, in `~/Library/Application Support/FloatNote/items.j
 | `icon.png` | The icon shown in this file |
 
 To change how often the reminder opens, edit `reminderInterval` in `main.swift`. It's in seconds.
+
+## License
+
+[MIT](LICENSE)
