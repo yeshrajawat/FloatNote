@@ -307,6 +307,7 @@ final class App: NSObject, NSApplicationDelegate, NSTextFieldDelegate, NSMenuDel
         buildNote()
         buildBubble()
         loadItems()
+        enableLoginOnFirstLaunch()
         // Checks the clock rather than running one long timer, which would pause during sleep.
         nextReminder = Date().addingTimeInterval(reminderInterval)
         reminderTimer = Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in
@@ -576,6 +577,15 @@ final class App: NSObject, NSApplicationDelegate, NSTextFieldDelegate, NSMenuDel
         defaults.set(!defaults.bool(forKey: "remindersPaused"), forKey: "remindersPaused")
         // Resuming waits a full hour instead of opening the note straight away.
         nextReminder = Date().addingTimeInterval(reminderInterval)
+    }
+
+    /// Turns on Open at Login once. After that the menu choice is left alone.
+    func enableLoginOnFirstLaunch() {
+        guard Bundle.main.bundleIdentifier != nil, !defaults.bool(forKey: "loginDefaultApplied") else { return }
+        do {
+            if SMAppService.mainApp.status != .enabled { try SMAppService.mainApp.register() }
+            defaults.set(true, forKey: "loginDefaultApplied")
+        } catch { NSLog("Open at Login could not be turned on: \(error)") }
     }
 
     @objc func toggleLogin() {

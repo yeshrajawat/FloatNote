@@ -36,7 +36,7 @@ Menu bar apps vary, so some may do a few of these things too. If you want lots o
 | Bring back a deleted item | Click **Undo** or press Cmd-Z, before you close the list |
 | Resize the list | Drag its edges |
 | Stop the hourly reminder | Right-click the button and choose **Pause Reminders** |
-| Start it with your Mac | Right-click the button and choose **Open at Login** |
+| Stop it starting with your Mac | Right-click the button and choose **Open at Login** to clear the checkmark (it's on by default) |
 | Quit | Right-click the button and choose **Quit FloatNote** |
 
 The reminder comes an hour after you last closed the list, and doesn't interrupt your typing in other apps.
