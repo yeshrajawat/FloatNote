@@ -43,19 +43,34 @@ The reminder comes an hour after you last closed the list, and doesn't interrupt
 
 ## Installing it
 
-You need:
+FloatNote needs macOS 13 or later. It has only been tested on macOS 27.3 with Apple silicon.
 
-- macOS 13 or later. It has only been tested on macOS 27.3 with Apple silicon.
-- Apple's Command Line Tools, which are free. The steps below install them.
+There are three ways to install it. Option 1 is the simplest. Use option 2 or 3 if you have an Intel Mac, want to change the code, or would rather not bypass the macOS security warning. FloatNote hasn't been tested on an Intel Mac.
+
+### Option 1: download the app
+
+For Macs with Apple silicon (M1 or later).
+
+1. Download the `apple-silicon` zip from the [latest release](https://github.com/yeshrajawat/FloatNote/releases/latest) and unzip it.
+2. Drag **FloatNote** into your Applications folder.
+3. Open it. macOS will block it the first time, because the app isn't notarized by Apple. Close the message without moving the app to the Trash.
+4. Go to **System Settings > Privacy & Security**, scroll down to the message about FloatNote, and choose **Open Anyway**.
+
+The button appears near the right edge of the screen. FloatNote has no Dock icon, so look for the button.
+
+### Before options 2 and 3
+
+These build the app on your Mac. You need:
+
+- Apple's Command Line Tools, which are free. The steps below cover installing them.
 - An administrator account, because the app goes in the main Applications folder.
+- A copy of this folder. On GitHub, choose **Code > Download ZIP** and unzip it, or run:
 
-Start with a copy of this folder on your Mac. On GitHub, choose **Code > Download ZIP** and unzip it, or run:
+  ```sh
+  git clone https://github.com/yeshrajawat/FloatNote.git
+  ```
 
-```sh
-git clone https://github.com/yeshrajawat/FloatNote.git
-```
-
-### Option 1: with Claude
+### Option 2: build it with Claude
 
 1. Open Terminal and go to the folder. Type `cd ` with a space after it, drag the folder into the window, and press Return.
 2. Start [Claude Code](https://claude.com/claude-code) by typing `claude`.
@@ -70,7 +85,7 @@ git clone https://github.com/yeshrajawat/FloatNote.git
 
 You can ask Claude for changes the same way, such as "make the reminder every 30 minutes" or "change the outline to green".
 
-### Option 2: manually
+### Option 3: build it manually
 
 1. Open Terminal and install the Command Line Tools. If they're already installed, it will say so.
 
